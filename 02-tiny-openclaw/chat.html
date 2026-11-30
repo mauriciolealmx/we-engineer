@@ -1,0 +1,27 @@
+<!doctype html>
+<meta charset="utf-8"><title>tiny-claw</title>
+<style>
+  body { font: 18px system-ui; background: #0b1020; color: #e8ecff; max-width: 720px; margin: 40px auto; }
+  #log div { padding: 10px 14px; margin: 8px 0; border-radius: 12px; background: #121a33; white-space: pre-wrap; }
+  #log div.you { background: #1d2a5c; text-align: right; }
+  form { display: flex; gap: 8px; } input { flex: 1; font: inherit; padding: 10px; border-radius: 10px; border: 0; }
+</style>
+<h2>🦞 tiny-claw</h2>
+<div id="log"></div>
+<form onsubmit="send(event)"><input id="msg" placeholder="Message..." autofocus><button>Send</button></form>
+<script>
+  async function send(e) {
+    e.preventDefault();
+    const text = msg.value; msg.value = '';
+    await fetch('/chat', { method: 'POST', body: text });
+  }
+  setInterval(async () => {
+    const lines = await (await fetch('/outbox')).json();
+    log.replaceChildren(...lines.map((l) => {
+      const d = document.createElement('div');
+      d.className = l.startsWith('you:') ? 'you' : '';
+      d.textContent = l.replace(/^\w+: /, '');
+      return d;
+    }));
+  }, 1000);
+</script>
