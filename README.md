@@ -6,6 +6,7 @@ Code for the [We Engineer](https://www.youtube.com/@weengineer4395) YouTube seri
 |---|---------|--------|
 | 1 | Build Your Own AI Coding Agent in 60 Lines of TypeScript | [01-ai-coding-agent](01-ai-coding-agent) |
 | 2 | How OpenClaw Works: Build a Tiny Version | [02-tiny-openclaw](02-tiny-openclaw) |
+| 3 | Build a Tiny MCP Server | [03-tiny-mcp-server](03-tiny-mcp-server) |
 
 ## Requirements
 
