@@ -1,12 +1,12 @@
-"""Tiny next-word model, trained live on CPU with plain numpy.
+"""Tiny next-word model: every word votes for what comes next.
 
-Words -> embeddings (a map spot per word) -> one hidden layer of knobs -> a score per
-vocabulary word -> softmax %. Trained with plain gradient descent (backprop by hand).
-Usage: python3 tiny_next_word.py [outdir]
+Each of the last CTX words, in its spot, has one knob per possible next word (its vote).
+Add up the votes -> a score per word -> softmax turns scores into percentages.
+Training: guess, compare with the real next word, nudge every knob a tiny bit (gradient descent).
+Plain numpy, runs in under a second. Usage: python3 tiny_next_word.py [outdir]   (env CTX=3 to try a shorter window)
 """
-import json, sys, os
+import json, os, sys
 import numpy as np
-np.seterr(all="ignore")  # silence spurious Accelerate matmul warnings (numpy 2 on macOS)
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.abspath(__file__))
 rng = np.random.default_rng(7)
@@ -39,72 +39,63 @@ i like the dog .
 i like the sun .
 """.strip().splitlines()
 
-CTX = int(os.environ.get("CTX", 5))  # how many previous words the model sees
-D = 8            # numbers per word ("map coordinates")
-H = 24           # hidden knobs per layer
+CTX = int(os.environ.get("CTX", 5))      # how many previous words the model sees
 sents = [s.split() for s in CORPUS]
-vocab = ["<s>"] + sorted({w for s in sents for w in s} | {"banana"})  # banana: a word it never sees as a target
+vocab = ["<s>"] + sorted({w for s in sents for w in s})   # <s> = "nothing here yet"
 V = len(vocab); ix = {w: i for i, w in enumerate(vocab)}
 
+# Training examples: (last CTX words) -> the real next word
 X, Y = [], []
 for s in sents:
     toks = ["<s>"] * CTX + s
     for t in range(CTX, len(toks)):
         X.append([ix[w] for w in toks[t - CTX:t]]); Y.append(ix[toks[t]])
-X = np.array(X); Y = np.array(Y)
+X = np.array(X); Y = np.array(Y); n = len(Y)
 
-E = rng.normal(0, 1.0, (V, D))
-W1 = rng.normal(0, 1 / np.sqrt(CTX * D), (CTX * D, H)); b1 = np.zeros(H)
-W2 = rng.normal(0, 1 / np.sqrt(H), (H, V)); b2 = np.zeros(V)
-P = [E, W1, b1, W2, b2]
-n_params = sum(p.size for p in P)
+# The knobs: K[spot, word, next_word] = how strongly `word`, sitting in `spot`, votes for `next_word`
+K = rng.normal(0, 0.1, (CTX, V, V))
 
-def forward(xb):
-    e = E[xb].reshape(len(xb), -1)
-    h = np.tanh(e @ W1 + b1)
-    z = h @ W2 + b2
-    z = z - z.max(1, keepdims=True)
-    p = np.exp(z); p /= p.sum(1, keepdims=True)
-    return e, h, p
+def predict(xb):
+    scores = sum(K[s][xb[:, s]] for s in range(CTX))           # add up the votes
+    scores = scores - scores.max(1, keepdims=True)
+    p = np.exp(scores); return p / p.sum(1, keepdims=True)      # scores -> percentages (softmax)
 
-PROMPTS = ["the cat sat on the", "the dog sat on the", "the bird sang in the", "the cat ate the", "i like the"]
+def window(prompt):
+    return (["<s>"] * CTX + prompt.split())[-CTX:]
+
 def guesses(prompt, k=5):
-    toks = (["<s>"] * CTX + prompt.split())[-CTX:]
-    _, _, p = forward(np.array([[ix[w] for w in toks]]))
-    o = np.argsort(-p[0])[:k]
-    extra = [w for w in ("banana", "mat") if ix[w] not in o]
-    return [[vocab[i], round(float(p[0, i]) * 100, 1)] for i in o] + [[w, round(float(p[0, ix[w]]) * 100, 1)] for w in extra]
+    p = predict(np.array([[ix[w] for w in window(prompt)]]))[0]
+    return [[vocab[i], round(float(p[i]) * 100, 1)] for i in np.argsort(-p)[:k]]
 
-def pca2(M):
-    C = M - M.mean(0); _, _, vt = np.linalg.svd(C, full_matrices=False)
-    xy = C @ vt[:2].T; return (xy / np.abs(xy).max()).round(3).tolist()
+def votes(prompt, cands):
+    w = window(prompt)
+    p = predict(np.array([[ix[x] for x in w]]))[0]
+    return {"words": w, "votes": {c: [round(float(K[s, ix[w[s]], ix[c]]), 2) for s in range(CTX)] for c in cands},
+            "pct": {c: round(float(p[ix[c]]) * 100, 1) for c in cands}}
 
-SNAP = [0, 10, 100, 1000, 3000]
-LR = 0.5; STEPS = 3000
-log = {"vocab": vocab, "n_params": int(n_params), "shapes": {"E": [V, D], "W1": [CTX * D, H], "W2": [H, V]},
-       "ctx": CTX, "n_examples": int(len(X)), "lr": LR, "loss": [], "snap": {}}
-watch = [(0, 0), (3, 5), (10, 2)]  # a few individual knobs in W1 to follow
-log["knob_trace"] = {f"W1[{i},{j}]": [] for i, j in watch}
+PROMPTS = ["the cat sat on the", "the dog sat on the", "the frog sat on the", "the cat ate the", "i like the"]
+CANDS = ["mat", "log", "rock", "tree", "."]
+SNAP = [0, 1, 2, 3, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 3000]
+LR, STEPS = 1.0, 3000
+log = {"vocab": vocab, "n_knobs": int(K.size), "ctx": CTX, "n_examples": n, "lr": LR, "loss": [], "snap": {},
+       "trace": {"cat->mat": [], "cat->log": [], "dog->log": []}}
 for step in range(STEPS + 1):
-    e, h, p = forward(X)
-    loss = float(-np.log(p[np.arange(len(Y)), Y]).mean())
-    log["loss"].append(round(loss, 4))
-    for (i, j) in watch: log["knob_trace"][f"W1[{i},{j}]"].append(round(float(W1[i, j]), 4))
+    p = predict(X)
+    log["loss"].append(round(float(-np.log(p[np.arange(n), Y]).mean()), 4))
+    if CTX >= 4:
+        for name, (w, c) in {"cat->mat": ("cat", "mat"), "cat->log": ("cat", "log"), "dog->log": ("dog", "log")}.items():
+            log["trace"][name].append(round(float(K[CTX - 4, ix[w], ix[c]]), 3))
     if step in SNAP:
-        log["snap"][str(step)] = {"loss": round(loss, 4), "guesses": {q: guesses(q) for q in PROMPTS},
-                                  "map": pca2(E), "outmap": pca2(W2.T.copy()), "W1_sample": W1[:8, :8].round(3).tolist(),
-                                  "W2_sample": W2[:8, :12].round(3).tolist()}
-        print(f"step {step:5d} loss {loss:.3f}  'the cat sat on the' -> {guesses(PROMPTS[0], 3)}")
+        log["snap"][str(step)] = {"guesses": {q: guesses(q) for q in PROMPTS},
+                                  "votes": {q: votes(q, CANDS) for q in PROMPTS[:3]}}
+        if step in (0, 10, 100, 1000, 3000):
+            print(f"step {step:5d} loss {log['loss'][-1]:.3f}  'the cat sat on the' -> {guesses(PROMPTS[0], 3)}")
     if step == STEPS: break
-    # backprop
-    n = len(Y); dz = p.copy(); dz[np.arange(n), Y] -= 1; dz /= n
-    dW2 = h.T @ dz; db2 = dz.sum(0)
-    dh = dz @ W2.T * (1 - h ** 2)
-    dW1 = e.T @ dh; db1 = dh.sum(0)
-    de = (dh @ W1.T).reshape(n, CTX, D)
-    dE = np.zeros_like(E); np.add.at(dE, X, de)
-    for prm, g in zip(P, [dE, dW1, db1, dW2, db2]): prm -= LR * g
+    # learn: push up the real next word, push down the wrong guesses, for every knob that voted
+    d = p.copy(); d[np.arange(n), Y] -= 1; d /= n
+    for s in range(CTX):
+        g = np.zeros((V, V)); np.add.at(g, X[:, s], d); K[s] -= LR * g
 
-print("params", n_params, "vocab", V, "examples", len(X))
+print("knobs", K.size, "words", V, "examples", n)
+for q in PROMPTS: print(f"{q!r:24} -> {guesses(q, 3)}")
 json.dump(log, open(os.path.join(OUT, "run.json"), "w"))
-np.savez(os.path.join(OUT, "weights_final.npz"), E=E, W1=W1, b1=b1, W2=W2, b2=b2)
