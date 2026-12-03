@@ -1,4 +1,4 @@
-// Episode 1's agent loop, but the tools come from an MCP server.
+// The agent loop from 01-ai-coding-agent, but the tools come from an MCP server.
 // Run: node client.ts "roll two dice and save the result as a note"
 import { spawn } from 'node:child_process';
 import { createInterface } from 'node:readline';
@@ -46,7 +46,7 @@ async function ask(messages: any[]) {
   return (await res.json()).choices[0].message;
 }
 
-// 4. LOOP: same as Episode 1, but running a tool = tools/call
+// 4. LOOP: same as 01-ai-coding-agent, but running a tool = tools/call
 const messages: any[] = [
   { role: 'system', content: 'You are a helpful assistant. Do every step with the tools, ' +
     'one tool at a time: wait for each result before the next call. ' +

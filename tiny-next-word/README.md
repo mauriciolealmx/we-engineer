@@ -1,4 +1,4 @@
-# 04 — Tiny next-word model: every word votes
+# Tiny next-word model: every word votes
 
 The smallest "AI that guesses the next word" I could build, where you can see every single knob.
 38 words, a few simple sentences, 7,220 knobs. Plain numpy, no framework, trains in under a second on a laptop CPU.
