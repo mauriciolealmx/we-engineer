@@ -1,0 +1,16 @@
+$ skill N=3: "Roll two six-sided dice."
+📚 skills: dice, notes
+● read_file skills/dice/SKILL.md
+  ↳ ---
+name: dice
+description: Roll dice and report each die and the total. Use when the user asks to roll dice.
+---
+# Dice
+
+Run this command. Replace COUNT with the number of dice and SIDES with the sid
+● run_command node skills/dice/scripts/roll.ts 2 6
+  ↳ rolled 2 + 4 = 6
+
+✅ The dice roll resulted in 2 and 4, totaling 6.
+
+--- notes.md

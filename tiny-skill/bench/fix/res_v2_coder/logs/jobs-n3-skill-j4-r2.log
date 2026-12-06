@@ -1,0 +1,7 @@
+$ skill N=3: "Check my notes. What did I roll last time?"
+📚 skills: dice, notes
+
+✅ {"name": "read_file", "arguments": {"path": "skills/notes/SKILL.md"}}
+
+--- notes.md
+- rolled 1 + 5 = 6

@@ -1,0 +1,4 @@
+$ skills-ref validate ./skills/dice
+Valid skill: skills/dice
+$ skills-ref validate ./skills/notes
+Valid skill: skills/notes

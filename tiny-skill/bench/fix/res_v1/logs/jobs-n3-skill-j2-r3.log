@@ -1,0 +1,18 @@
+$ skill N=3: "Save a note: buy milk."
+📚 skills: dice, notes
+● read_file skills/notes/SKILL.md
+  ↳ ---
+name: notes
+description: Save a note or read saved notes. Use when the user asks to save, remember, or check notes.
+---
+# Notes
+Notes live in notes.md in the current folder, not in this skill's fo
+● run_command echo "- buy milk" >> notes.md
+  ↳ (no output)
+● run_command cat notes.md
+  ↳ - buy milk
+
+✅ The note "buy milk" has been saved.
+
+--- notes.md
+- buy milk

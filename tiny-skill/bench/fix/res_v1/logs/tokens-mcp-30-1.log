@@ -1,0 +1,2 @@
+tiny-mcp ready on stdio
+🔌 tiny-mcp: roll_dice, add_note, read_notes, get_weather, create_event, list_events, send_email, search_email, search_web, fetch_page, translate_text, convert_currency, convert_units, set_timer, set_reminder, create_todo, list_todos, complete_todo, search_files, resize_image, zip_folder, git_status, git_commit, run_tests, query_database, create_issue, list_issues, post_message, play_music, get_stock_price

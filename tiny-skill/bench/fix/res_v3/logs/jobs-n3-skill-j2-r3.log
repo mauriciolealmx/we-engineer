@@ -1,0 +1,13 @@
+$ skill N=3: "Save a note: buy milk."
+📚 skills: dice, notes
+● run_command echo "buy milk" > notes/buy%20milk.txt
+  ↳ exit 1
+/bin/sh: notes/buy%20milk.txt: No such file or directory
+● run_command echo "buy milk" > skills/notes/buy%20milk.txt
+  ↳ (no output)
+● read_file skills/notes/buy%20milk.txt
+  ↳ buy milk
+
+✅ The note "buy milk" has been saved.
+
+--- notes.md

@@ -1,0 +1,9 @@
+$ mcp N=3: "Roll two six-sided dice."
+tiny-mcp ready on stdio
+🔌 tiny-mcp: roll_dice, add_note, read_notes
+● roll_dice {"count":2,"sides":6}
+  ↳ rolled 4 + 3 = 7
+
+✅ The roll of two six-sided dice resulted in 4 and 3, totaling 7.
+
+--- notes.md

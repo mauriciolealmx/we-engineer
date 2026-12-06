@@ -1,0 +1,9 @@
+$ skill N=3: "Roll two six-sided dice."
+📚 skills: dice, notes
+● run_command dice roll
+  ↳ exit 127
+/bin/sh: dice: command not found
+
+✅ The dice command is not available on this system. I cannot roll dice with the current tools.
+
+--- notes.md

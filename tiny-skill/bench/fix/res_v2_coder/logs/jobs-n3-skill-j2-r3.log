@@ -1,0 +1,7 @@
+$ skill N=3: "Save a note: buy milk."
+📚 skills: dice, notes
+
+✅ {"name": "read_file", "arguments": {"path": "skills/notes/SKILL.md"}}
+{"name": "run_command", "arguments": {"cmd": "node skills/notes/scripts/saveNote.ts 'buy milk'"}}
+
+--- notes.md

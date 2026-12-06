@@ -1,0 +1,10 @@
+$ mcp N=3: "Check my notes. What did I roll last time?"
+tiny-mcp ready on stdio
+🔌 tiny-mcp: roll_dice, add_note, read_notes
+● read_notes {}
+  ↳ - rolled 1 + 5 = 6
+
+✅ Your last roll was 1 and 5, totaling 6.
+
+--- notes.md
+- rolled 1 + 5 = 6

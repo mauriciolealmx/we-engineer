@@ -1,0 +1,19 @@
+$ skill N=3: "Roll two six-sided dice and save the result as a note."
+📚 skills: dice, notes
+● run_command shuf -i 1-6 -n 1
+  ↳ exit 127
+/bin/sh: shuf: command not found
+● run_command expr $(( $RANDOM % 6 + 1 ))
+  ↳ 5
+● run_command expr $(( $RANDOM % 6 + 1 ))
+  ↳ 4
+● run_command echo 'Rolled 5 and 4, total 9' > /path/to/notes/dice_roll.txt
+  ↳ exit 1
+/bin/sh: /path/to/notes/dice_roll.txt: No such file or directory
+● run_command mkdir -p /path/to/notes/ && echo 'Rolled 5 and 4, total 9' > /path/to/notes/dice_roll.txt
+  ↳ exit 1
+mkdir: /path: Read-only file system
+
+✅ The dice roll result (5 and 4, total 9) could not be saved due to file system restrictions. Please ensure you have write permissions to the target directory or try a different location.
+
+--- notes.md

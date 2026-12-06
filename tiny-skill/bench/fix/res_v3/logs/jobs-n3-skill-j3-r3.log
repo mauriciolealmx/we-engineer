@@ -1,0 +1,16 @@
+$ skill N=3: "Roll two six-sided dice and save the result as a note."
+📚 skills: dice, notes
+● run_command node skills/dice/scripts/roll.ts 2 6
+  ↳ rolled 2 + 4 = 6
+● run_command node skills/notes/scripts/save.ts "Dice Roll Result" "Rolled a total of 6"
+  ↳ exit 1
+node:internal/modules/cjs/loader:1568
+  throw err;
+  ^
+
+Error: Cannot find module '/Users/mleal/.openclaw/workspace/.openclaw/tmp/ts-OSplY3/skills/notes/scripts/save.ts'
+    at Module._resolveF
+
+✅ The note could not be saved because the required script for the notes skill was not found. Please ensure the 'save.ts' file exists in the 'skills/notes/scripts/' directory.
+
+--- notes.md

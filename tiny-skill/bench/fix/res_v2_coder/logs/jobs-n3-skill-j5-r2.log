@@ -1,0 +1,13 @@
+$ skill N=3: "Roll three twenty-sided dice, save the result as a note, then read my notes back to me."
+📚 skills: dice, notes
+
+✅ ```json
+{
+  "name": "read_file",
+  "arguments": {
+    "path": "skills/dice/SKILL.md"
+  }
+}
+```
+
+--- notes.md

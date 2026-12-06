@@ -1,0 +1,13 @@
+📚 skills: dice, notes
+● run_command shuf -i 1-6 -n 1
+  ↳ exit 127
+/bin/sh: shuf: command not found
+● run_command random -s 1 6
+  ↳ exit 127
+/bin/sh: random: command not found
+● run_command od -An -N2 -t u2 /dev/urandom | awk '{print ($1 % 6 + 1)'}
+  ↳ 6
+1
+
+✅ 
+--- notes.md

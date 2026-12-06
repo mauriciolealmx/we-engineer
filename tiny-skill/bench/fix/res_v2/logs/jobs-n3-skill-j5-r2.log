@@ -1,0 +1,14 @@
+$ skill N=3: "Roll three twenty-sided dice, save the result as a note, then read my notes back to me."
+📚 skills: dice, notes
+● read_file skills/dice/SKILL.md
+  ↳ ---
+name: dice
+description: Roll dice and report each die and the total. Use when the user asks to roll dice.
+---
+# Dice
+
+Run this command. Replace COUNT with the number of dice and SIDES with the sid
+
+✅ 
+
+--- notes.md

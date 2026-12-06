@@ -1,0 +1,7 @@
+      75 ../../tiny-mcp-server/server.ts
+      73 ../../tiny-mcp-server/client.ts
+      77 ../agent.ts
+       6 ../skills/dice/scripts/roll.ts
+      13 ../skills/dice/SKILL.md
+      16 ../skills/notes/SKILL.md
+     260 total

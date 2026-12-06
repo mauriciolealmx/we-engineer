@@ -1,0 +1,7 @@
+$ skill N=3: "Roll two six-sided dice."
+📚 skills: dice, notes
+
+✅ {"name": "read_file", "arguments": {"path": "skills/dice/SKILL.md"}}
+{"name": "run_command", "arguments": {"cmd": "node skills/dice/scripts/roll.ts 2 6"}}
+
+--- notes.md

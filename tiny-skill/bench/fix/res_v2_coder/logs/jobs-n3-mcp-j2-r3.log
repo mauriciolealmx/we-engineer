@@ -1,0 +1,12 @@
+$ mcp N=3: "Save a note: buy milk."
+tiny-mcp ready on stdio
+🔌 tiny-mcp: roll_dice, add_note, read_notes
+
+✅ {
+  "name": "add_note",
+  "arguments": {
+    "text": "buy milk"
+  }
+}
+
+--- notes.md

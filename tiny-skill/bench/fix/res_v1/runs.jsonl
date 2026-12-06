@@ -1,0 +1,15 @@
+{"model":"qwen3:14b","variant":"v1","n":3,"agent":"skill","job":1,"rep":1,"pass":false,"reason":"wrong path","calls":3,"promptTokensSum":1858,"completionTokensSum":466,"ms":23384}
+{"model":"qwen3:14b","variant":"v1","n":3,"agent":"skill","job":2,"rep":1,"pass":true,"reason":"","calls":3,"promptTokensSum":1819,"completionTokensSum":421,"ms":20727}
+{"model":"qwen3:14b","variant":"v1","n":3,"agent":"skill","job":3,"rep":1,"pass":false,"reason":"wrong path","calls":5,"promptTokensSum":5837,"completionTokensSum":1297,"ms":65524}
+{"model":"qwen3:14b","variant":"v1","n":3,"agent":"skill","job":4,"rep":1,"pass":true,"reason":"","calls":3,"promptTokensSum":2320,"completionTokensSum":643,"ms":31758}
+{"model":"qwen3:14b","variant":"v1","n":3,"agent":"skill","job":5,"rep":1,"pass":false,"reason":"wrong path","calls":3,"promptTokensSum":2263,"completionTokensSum":666,"ms":33128}
+{"model":"qwen3:14b","variant":"v1","n":3,"agent":"skill","job":1,"rep":2,"pass":false,"reason":"wrong path","calls":3,"promptTokensSum":1940,"completionTokensSum":655,"ms":32080}
+{"model":"qwen3:14b","variant":"v1","n":3,"agent":"skill","job":2,"rep":2,"pass":true,"reason":"","calls":3,"promptTokensSum":1652,"completionTokensSum":408,"ms":19737}
+{"model":"qwen3:14b","variant":"v1","n":3,"agent":"skill","job":3,"rep":2,"pass":false,"reason":"wrong path","calls":5,"promptTokensSum":4663,"completionTokensSum":697,"ms":36252}
+{"model":"qwen3:14b","variant":"v1","n":3,"agent":"skill","job":4,"rep":2,"pass":true,"reason":"","calls":3,"promptTokensSum":2005,"completionTokensSum":500,"ms":24700}
+{"model":"qwen3:14b","variant":"v1","n":3,"agent":"skill","job":5,"rep":2,"pass":false,"reason":"wrong path","calls":6,"promptTokensSum":9675,"completionTokensSum":1906,"ms":96419}
+{"model":"qwen3:14b","variant":"v1","n":3,"agent":"skill","job":1,"rep":3,"pass":false,"reason":"wrong path","calls":3,"promptTokensSum":2062,"completionTokensSum":976,"ms":46348}
+{"model":"qwen3:14b","variant":"v1","n":3,"agent":"skill","job":2,"rep":3,"pass":true,"reason":"","calls":4,"promptTokensSum":2543,"completionTokensSum":466,"ms":23205}
+{"model":"qwen3:14b","variant":"v1","n":3,"agent":"skill","job":3,"rep":3,"pass":false,"reason":"wrong path","calls":3,"promptTokensSum":2471,"completionTokensSum":980,"ms":47812}
+{"model":"qwen3:14b","variant":"v1","n":3,"agent":"skill","job":4,"rep":3,"pass":true,"reason":"","calls":3,"promptTokensSum":2190,"completionTokensSum":713,"ms":34690}
+{"model":"qwen3:14b","variant":"v1","n":3,"agent":"skill","job":5,"rep":3,"pass":false,"reason":"wrong path","calls":3,"promptTokensSum":2272,"completionTokensSum":954,"ms":45860}

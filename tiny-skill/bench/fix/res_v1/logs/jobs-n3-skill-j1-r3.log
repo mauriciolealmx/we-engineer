@@ -1,0 +1,22 @@
+$ skill N=3: "Roll two six-sided dice."
+📚 skills: dice, notes
+● read_file skills/dice/SKILL.md
+  ↳ ---
+name: dice
+description: Roll dice and report each die and the total. Use when the user asks to roll dice.
+---
+# Dice
+
+Run this command. Replace COUNT with the number of dice and SIDES with the sid
+● run_command node scripts/roll.ts 2 6
+  ↳ exit 1
+node:internal/modules/cjs/loader:1568
+  throw err;
+  ^
+
+Error: Cannot find module '/Users/mleal/.openclaw/workspace/.openclaw/tmp/ts-GgSt4N/scripts/roll.ts'
+    at Module._resolveFilename (node
+
+✅ The dice roll command failed because the required script file was not found. I cannot roll dice without the necessary module.
+
+--- notes.md

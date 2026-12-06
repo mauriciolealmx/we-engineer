@@ -1,0 +1,7 @@
+$ skill N=3: "Check my notes. What did I roll last time?"
+📚 skills: dice, notes
+
+✅ {"name": "run_command", "arguments": {"cmd": "node skills/notes/scripts/read_notes.ts"}}
+
+--- notes.md
+- rolled 1 + 5 = 6

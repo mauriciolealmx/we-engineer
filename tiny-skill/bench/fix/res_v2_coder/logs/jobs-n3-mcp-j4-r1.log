@@ -1,0 +1,8 @@
+$ mcp N=3: "Check my notes. What did I roll last time?"
+tiny-mcp ready on stdio
+🔌 tiny-mcp: roll_dice, add_note, read_notes
+
+✅ {"name": "read_notes", "arguments": {}}
+
+--- notes.md
+- rolled 1 + 5 = 6

@@ -1,0 +1,8 @@
+$ skill N=3: "Roll two six-sided dice."
+📚 skills: dice, notes
+● run_command node skills/dice/scripts/roll.ts 2 6
+  ↳ rolled 6 + 1 = 7
+
+✅ The roll resulted in 6 and 1, totaling 7.
+
+--- notes.md

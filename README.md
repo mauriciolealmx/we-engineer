@@ -9,6 +9,7 @@ Code for the [We Engineer](https://www.youtube.com/@weengineer4395) YouTube chan
 | Build Your Own AI Coding Agent in 60 Lines of TypeScript | [01-ai-coding-agent](01-ai-coding-agent) |
 | How OpenClaw Works: Build a Tiny Version | [02-tiny-openclaw](02-tiny-openclaw) |
 | Build a Tiny MCP Server (coming soon) | [tiny-mcp-server](tiny-mcp-server) |
+| Skills vs MCP Server: I Built Both and Tested Them on a Local LLM (coming soon) | [tiny-skill](tiny-skill) |
 
 Requirements: Node 22+ (runs `.ts` files directly, no build step, no dependencies) and a model with an OpenAI-compatible API.
 Free and local: [Ollama](https://ollama.com) with `ollama pull qwen3:14b`.

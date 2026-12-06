@@ -1,0 +1,13 @@
+📚 skills: dice, notes
+● run_command shuf -i 1-6 -n 1; shuf -i 1-6 -n 1
+  ↳ exit 127
+/bin/sh: shuf: command not found
+/bin/sh: shuf: command not found
+● run_command expr $RANDOM % 6 + 1; expr $RANDOM % 6 + 1
+  ↳ 4
+6
+● run_command echo 'Dice roll: 4 and 6' > dice_result.txt
+  ↳ (no output)
+
+✅ The dice were rolled, resulting in 4 and 6. The result has been saved as a note.
+--- notes.md

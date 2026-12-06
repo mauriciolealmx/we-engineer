@@ -1,0 +1,13 @@
+📚 skills: dice, notes
+● run_command shuf -i 1-6 -n 2 | tr '\n' ','
+  ↳ (no output)
+● run_command echo $((RANDOM%6+1)), $((RANDOM%6+1))
+  ↳ 1, 4
+● run_command echo 'Dice roll: 1, 4' > notes/dice_roll.txt
+  ↳ exit 1
+/bin/sh: notes/dice_roll.txt: No such file or directory
+● run_command mkdir -p notes && echo 'Dice roll: 1, 4' > notes/dice_roll.txt
+  ↳ (no output)
+
+✅ The dice roll results (1 and 4) have been saved as a note.
+--- notes.md

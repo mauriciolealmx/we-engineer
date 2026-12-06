@@ -1,0 +1,30 @@
+{"n":3,"agent":"mcp","job":1,"rep":1,"pass":true,"reason":"","calls":2,"promptTokensSum":687,"completionTokensSum":233,"ms":12382}
+{"n":3,"agent":"skill","job":1,"rep":1,"pass":false,"reason":"empty answer","calls":1,"promptTokensSum":320,"completionTokensSum":180,"ms":9318}
+{"n":3,"agent":"mcp","job":2,"rep":1,"pass":true,"reason":"","calls":2,"promptTokensSum":662,"completionTokensSum":183,"ms":8962}
+{"n":3,"agent":"skill","job":2,"rep":1,"pass":false,"reason":"empty answer","calls":1,"promptTokensSum":321,"completionTokensSum":138,"ms":6167}
+{"n":3,"agent":"mcp","job":3,"rep":1,"pass":false,"reason":"empty answer","calls":3,"promptTokensSum":1636,"completionTokensSum":523,"ms":25888}
+{"n":3,"agent":"skill","job":3,"rep":1,"pass":false,"reason":"no roll","calls":4,"promptTokensSum":7290,"completionTokensSum":2249,"ms":110544}
+{"n":3,"agent":"mcp","job":4,"rep":1,"pass":true,"reason":"","calls":2,"promptTokensSum":947,"completionTokensSum":446,"ms":21600}
+{"n":3,"agent":"skill","job":4,"rep":1,"pass":false,"reason":"empty answer","calls":1,"promptTokensSum":325,"completionTokensSum":153,"ms":6825}
+{"n":3,"agent":"mcp","job":5,"rep":1,"pass":true,"reason":"","calls":4,"promptTokensSum":2606,"completionTokensSum":916,"ms":43277}
+{"n":3,"agent":"skill","job":5,"rep":1,"pass":false,"reason":"empty answer","calls":1,"promptTokensSum":335,"completionTokensSum":193,"ms":8568}
+{"n":3,"agent":"mcp","job":1,"rep":2,"pass":true,"reason":"","calls":2,"promptTokensSum":702,"completionTokensSum":262,"ms":12337}
+{"n":3,"agent":"skill","job":1,"rep":2,"pass":false,"reason":"no roll","calls":2,"promptTokensSum":1157,"completionTokensSum":1060,"ms":48768}
+{"n":3,"agent":"mcp","job":2,"rep":2,"pass":true,"reason":"","calls":2,"promptTokensSum":662,"completionTokensSum":195,"ms":9320}
+{"n":3,"agent":"skill","job":2,"rep":2,"pass":false,"reason":"empty answer","calls":1,"promptTokensSum":321,"completionTokensSum":140,"ms":6199}
+{"n":3,"agent":"mcp","job":3,"rep":2,"pass":true,"reason":"","calls":4,"promptTokensSum":2289,"completionTokensSum":600,"ms":29095}
+{"n":3,"agent":"skill","job":3,"rep":2,"pass":false,"reason":"no roll","calls":6,"promptTokensSum":14037,"completionTokensSum":3041,"ms":149671}
+{"n":3,"agent":"mcp","job":4,"rep":2,"pass":true,"reason":"","calls":2,"promptTokensSum":733,"completionTokensSum":262,"ms":12673}
+{"n":3,"agent":"skill","job":4,"rep":2,"pass":false,"reason":"empty answer","calls":1,"promptTokensSum":325,"completionTokensSum":151,"ms":8061}
+{"n":3,"agent":"mcp","job":5,"rep":2,"pass":true,"reason":"","calls":4,"promptTokensSum":2674,"completionTokensSum":952,"ms":45178}
+{"n":3,"agent":"skill","job":5,"rep":2,"pass":false,"reason":"empty answer","calls":1,"promptTokensSum":335,"completionTokensSum":218,"ms":9665}
+{"n":3,"agent":"mcp","job":1,"rep":3,"pass":true,"reason":"","calls":2,"promptTokensSum":720,"completionTokensSum":277,"ms":14377}
+{"n":3,"agent":"skill","job":1,"rep":3,"pass":false,"reason":"empty answer","calls":1,"promptTokensSum":320,"completionTokensSum":147,"ms":6503}
+{"n":3,"agent":"mcp","job":2,"rep":3,"pass":true,"reason":"","calls":2,"promptTokensSum":662,"completionTokensSum":194,"ms":9223}
+{"n":3,"agent":"skill","job":2,"rep":3,"pass":false,"reason":"empty answer","calls":1,"promptTokensSum":321,"completionTokensSum":213,"ms":9335}
+{"n":3,"agent":"mcp","job":3,"rep":3,"pass":false,"reason":"empty answer","calls":2,"promptTokensSum":857,"completionTokensSum":298,"ms":14643}
+{"n":3,"agent":"skill","job":3,"rep":3,"pass":false,"reason":"empty answer","calls":1,"promptTokensSum":327,"completionTokensSum":751,"ms":32566}
+{"n":3,"agent":"mcp","job":4,"rep":3,"pass":true,"reason":"","calls":2,"promptTokensSum":754,"completionTokensSum":280,"ms":13357}
+{"n":3,"agent":"skill","job":4,"rep":3,"pass":false,"reason":"empty answer","calls":1,"promptTokensSum":325,"completionTokensSum":160,"ms":7126}
+{"n":3,"agent":"mcp","job":5,"rep":3,"pass":true,"reason":"","calls":4,"promptTokensSum":2434,"completionTokensSum":754,"ms":36561}
+{"n":3,"agent":"skill","job":5,"rep":3,"pass":false,"reason":"empty answer","calls":1,"promptTokensSum":335,"completionTokensSum":191,"ms":8639}

@@ -1,0 +1,31 @@
+$ skill N=3: "Roll three twenty-sided dice, save the result as a note, then read my notes back to me."
+📚 skills: dice, notes
+● run_command node skills/dice/scripts/roll.ts 3 20
+  ↳ rolled 3 + 14 + 20 = 37
+● run_command notes save 'Dice roll results: 3, 14, 20'
+  ↳ exit 127
+/bin/sh: notes: command not found
+● run_command node skills/notes/scripts/save.ts 'Dice roll results: 3, 14, 20'
+  ↳ exit 1
+node:internal/modules/cjs/loader:1568
+  throw err;
+  ^
+
+Error: Cannot find module '/Users/mleal/.openclaw/workspace/.openclaw/tmp/ts-QJTJd5/skills/notes/scripts/save.ts'
+    at Module._resolveF
+● read_file skills/notes/SKILL.md
+  ↳ ---
+name: notes
+description: Save a note or read saved notes. Use when the user asks to save, remember, or check notes.
+---
+# Notes
+Notes live in notes.md in the current folder, not in this skill's fo
+● run_command echo "- 3, 14, 20" >> notes.md
+  ↳ (no output)
+● run_command cat notes.md
+  ↳ - 3, 14, 20
+
+✅ The dice rolled 3, 14, and 20. The note with these results has been saved and read back: "- 3, 14, 20".
+
+--- notes.md
+- 3, 14, 20

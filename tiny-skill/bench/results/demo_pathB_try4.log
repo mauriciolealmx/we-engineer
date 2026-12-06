@@ -1,0 +1,13 @@
+📚 skills: dice, notes
+● run_command shuf -i 1-6 -n 2
+  ↳ exit 127
+/bin/sh: shuf: command not found
+● run_command awk 'BEGIN { srand(); print int(rand()*6)+1 }' && awk 'BEGIN { srand(); print int(rand()*6)+1 }'
+  ↳ 2
+2
+● run_command echo "Dice roll: 2 and 2" >> notes.txt
+  ↳ (no output)
+
+✅ The dice roll resulted in 2 and 2, and the result has been saved as a note.
+--- notes.md
+cat: notes.md: No such file or directory

@@ -1,0 +1,8 @@
+$ skill N=3: "Roll two six-sided dice and save the result as a note."
+📚 skills: dice, notes
+
+✅ ```json
+{"name": "run_command", "arguments": {"cmd": "node skills/dice/scripts/roll.ts 2 6"}}
+```
+
+--- notes.md

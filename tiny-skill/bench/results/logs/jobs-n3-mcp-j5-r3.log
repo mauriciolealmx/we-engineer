@@ -1,0 +1,14 @@
+$ mcp N=3: "Roll three twenty-sided dice, save the result as a note, then read my notes back to me."
+tiny-mcp ready on stdio
+🔌 tiny-mcp: roll_dice, add_note, read_notes
+● roll_dice {"sides":20,"count":3}
+  ↳ rolled 15 + 4 + 5 = 24
+● add_note {"text":"Rolled 3d20: 15, 4, 5 (Total: 24)"}
+  ↳ saved
+● read_notes {}
+  ↳ - Rolled 3d20: 15, 4, 5 (Total: 24)
+
+✅ I rolled three 20-sided dice, getting 15, 4, and 5 (total 24), saved this result as a note, and retrieved it successfully. Your notes now show: "Rolled 3d20: 15, 4, 5 (Total: 24)".
+
+--- notes.md
+- Rolled 3d20: 15, 4, 5 (Total: 24)

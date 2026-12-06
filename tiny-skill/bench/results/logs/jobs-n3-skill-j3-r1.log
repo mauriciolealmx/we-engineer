@@ -1,0 +1,13 @@
+$ skill N=3: "Roll two six-sided dice and save the result as a note."
+📚 skills: dice, notes
+● run_command echo $((RANDOM % 6 + 1)) $((RANDOM % 6 + 1))
+  ↳ 3 2
+● run_command echo 'Dice roll result: 3 2' > notes/dice_roll.txt
+  ↳ exit 1
+/bin/sh: notes/dice_roll.txt: No such file or directory
+● run_command mkdir -p notes && echo 'Dice roll result: 3 2' > notes/dice_roll.txt
+  ↳ (no output)
+
+✅ The dice roll resulted in 3 and 2, and the result has been saved as a note.
+
+--- notes.md
