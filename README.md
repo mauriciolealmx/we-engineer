@@ -25,6 +25,12 @@ Settings (environment variables): `BASE_URL` (default `http://localhost:11434/v1
 
 Requirements: Python 3 + numpy.
 
+## Tutorials
+
+| Video | Folder |
+|-------|--------|
+| How to Run Qwen 4 Locally on a Mac (Free, Step by Step) (coming soon) | [qwen4-local](qwen4-local) |
+
 These are learning projects, not production code.
 
 License: [MIT](LICENSE)
