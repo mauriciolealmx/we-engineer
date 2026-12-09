@@ -3,7 +3,7 @@
 Commands from the video **How to Run Qwen 4 Locally on a Mac (Free, Step by Step)**.
 Free, no account, no API key. Everything runs on your Mac.
 
-Tested on: Mac mini M4 Pro, 48 GB, macOS 26.5, Ollama `__OLLAMA_VERSION__`, `qwen4` digest `__DIGEST__` (`__DATE__`).
+Tested on: Mac mini M4 Pro, 48 GB, macOS 26.5, Ollama 0.40.21, `qwen4` digest `8669a5d169d3` (2026-12-09).
 
 ## 1. Check your Mac
 - Apple chip (M1 or newer). Apple menu → About This Mac.
@@ -26,13 +26,17 @@ df -h /System/Volumes/Data
 Every step below is the same. Only the model name changes.
 
 ## 2. Install Ollama
-Download it from <https://ollama.com/download> (macOS, Sonoma 14 or newer).
+One line in Terminal (from <https://ollama.com/download/mac>; macOS Sonoma 14 or newer). It may ask for your password once:
+```
+curl -fsSL https://ollama.com/install.sh | sh
+```
+Or use "Download manually" on the same page.
 
 ## 3. Check the version
 ```
 ollama --version
 ```
-Qwen 4 needs Ollama **0.40.21 or newer**. If yours is older, update it.
+Qwen 4 needs Ollama **0.40.21 or newer**. If yours is older, run the install line again.
 
 ## 4. Download and run Qwen 4
 ```
@@ -41,6 +45,9 @@ ollama list
 ollama run qwen4
 ```
 Type a message at `>>>`. Leave with `/bye`.
+Qwen 4 thinks first by default; for a quick answer: `ollama run qwen4 --think=false`.
+
+Chat window: open the Ollama app, choose "No thanks, I'll use Ollama locally", then pick `qwen4` in the model list (the default is a cloud model).
 
 ## 5. Speed and memory
 ```
@@ -61,7 +68,7 @@ curl http://localhost:11434/api/chat -d '{
 }'
 ```
 
-Python, standard library only, 12 lines ([`ask.py`](ask.py)):
+Python, standard library only, 12 lines (prints only the answer; the JSON also has a separate `thinking` field) ([`ask.py`](ask.py)):
 ```
 python3 ask.py
 ```
